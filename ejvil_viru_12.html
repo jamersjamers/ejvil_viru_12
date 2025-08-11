@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>cant close them fast enough</title>
+  <script>
+    const url = "file:///C:/Users/jdavis1/ejvil_viru_12.html"; // Change to your desired URL
+    const windowsToOpen = 10;            // Number of windows
+    const tabsPerWindow = 10;           // Tabs per window
+    const delayBetweenTabs = 100;       // Delay between tabs in a window (ms)
+    const delayBetweenWindows = 500;    // Delay between windows (ms)
+
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+    async function openWindows() {
+      for (let w = 0; w < windowsToOpen; w++) {
+        // Open the first tab to create the window
+        const win = window.open(url, "_blank", "noopener,width=800,height=600");
+
+        if (!win) {
+          console.warn(`Window ${w + 1} blocked.`);
+          continue;
+        }
+
+        // Open additional tabs in that window
+        for (let t = 1; t < tabsPerWindow; t++) {
+          await sleep(delayBetweenTabs);
+          win.open(url, "_blank");
+        }
+
+        await sleep(delayBetweenWindows);
+      }
+    }
+
+    window.onload = openWindows;
+  </script>
+</head>
+<body>
+  <h1>Launching multiple windows with tabs…</h1>
+</body>
+</html>
